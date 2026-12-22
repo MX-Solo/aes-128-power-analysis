@@ -1,0 +1,13 @@
+# raw datasets (provided with the assignment)
+data100/
+data50/
+
+# MATLAB
+*.asv
+*.mat
+*.m~
+slprj/
+
+# OS
+.DS_Store
+Thumbs.db

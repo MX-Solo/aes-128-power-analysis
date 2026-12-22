@@ -1,0 +1,32 @@
+# Homework 2: Side-Channel Analysis (Power Analysis)
+
+**Hardware Security and Trust** | Instructor: Dr. Jahanian
+
+Due: Saturday, 5 Dey
+
+## Notes
+
+- Implement the attack algorithms in MATLAB, individually.
+- Power trace measurement and the lab experiments are done in pairs.
+- Sample MATLAB code and power trace files are provided with this assignment.
+- Each student submits their own implemented code, figures and analysis report.
+
+## Goal
+
+Recover the AES-128 encryption key using different power analysis methods and
+compare their performance.
+
+## Part 1: Power analysis on the provided traces
+
+Using the provided power trace set:
+
+- Mount a Differential Power Analysis (DPA) attack and recover the key.
+- Mount a Correlation Power Analysis (CPA) attack and recover the key.
+- Mount Multi-bit DPA in 2-bit and 3-bit modes and compare the results with
+  the two attacks above.
+
+## Part 2: Trace measurement and analysis in the lab
+
+Record the power traces of the circuit while it runs AES-128 using an
+oscilloscope, then run the power analysis attacks from Part 1 on the
+recorded traces.

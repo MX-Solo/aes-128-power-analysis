@@ -1,0 +1,51 @@
+Slide 1
+Introduce yourself and state the topic: recovering the AES-128 key from power consumption traces. The target key is 01..10, which was recovered by all four methods at the end.
+
+Slide 2
+Two points: (1) power consumption is proportional to the number of bits that are changing, so it leaks from the circuit. (2) In the first round of AES, each S-box byte depends only on one key byte and one plaintext byte; so instead of a 2^128 search, we have 16 problems with 256 states each.
+
+Slide 3
+The dataset has 108,000 traces; each trace has 1,841 samples. Like the reference code, we took the 100:800 window. The actual leakage is in samples 340 to 690, and the rest is mostly noise.
+
+Slide 4
+This figure shows one trace and the mean of all traces. The green area is where the correlation with the leakage model peaks.
+
+Slide 5
+Our leakage model is the Hamming weight of the S-box output. For each byte we build a 256x256 matrix: rows are key guesses, columns are plaintext byte values. Then we compare the four methods on this same model.
+
+Slide 6
+The MATLAB reference code has 27 million iterations per byte because it has three nested loops. But the DPA partitioning depends only on the plaintext byte, not on the key; so we grouped the sums once and each key's score became a matrix multiplication. Same result, but the whole 16-byte attack takes between 7 and 9 seconds (the file group_sums.m in the MATLAB code).
+
+Slide 7
+In 1-bit DPA we split the traces into two groups based on the least significant bit (LSB) of the S-box output, and plot the difference of means (DoM) over time. The correct key produces a peak. On 108 thousand traces, all 16 bytes were recovered.
+
+Slide 8
+This figure shows why CPA is superior: in CPA the peak of the correct key is 3.7 times higher than the wrong key, but in DPA only 1.5 times. That means CPA has a better signal-to-noise ratio.
+
+Slide 9
+In multi-bit DPA, instead of one bit, we group 2 or 3 bits of the S-box output together (4 and 8 groups, respectively). The DoM range becomes larger and separation is better, but the computational cost also grows by 2^k.
+
+Slide 10
+In CPA, instead of partitioning, we compute the Pearson correlation coefficient between the Hamming weight and the actual power. This method uses all 9 Hamming weight values. For byte 10, the peak of the correct key is 0.0656 and the best wrong key is 0.0177.
+
+Slide 11
+The fair comparison metric is guessing entropy: the rank of the correct key in the list of 256 guesses. Rank 1 means recovered. This chart is the average of that rank over 16 bytes. CPA has the fastest slope: with 4,000 traces the average rank is 9, but 9 of the 16 bytes already have rank 1 (median = 1); with 16,000 traces all 16 bytes get rank 1.
+
+Slide 12
+CPA recovers the full key with 16,000 traces; 2-bit DPA needs 32,000, 3-bit 64,000, and 1-bit 108,000 traces. That means CPA is about 6.8 times more efficient than 1-bit DPA.
+
+Slide 13
+This table shows the exact guessing entropy value for each trace count and each method. Green means effectively recovered (rank less than 2).
+
+Slide 14
+This figure shows the same table as the number of bytes recovered. All methods eventually reach 16 of 16, but at different trace counts.
+
+Slide 15
+Final result: all four independent methods recovered the same key 01 02 ... 10. The times are between 7 and 9 seconds because all were run with the vectorized implementation in MATLAB (group_sums.m). The MATLAB code is in the code/matlab folder.
+
+Slide 16
+Summary: (1) all are correct but the cost differs. (2) CPA is best because it uses the full leakage model. (3) in DPA, more bits means fewer traces but an exponential cost. (4) time window selection is critical; DPA failed on the full trace.
+
+Slide 17
+Take any questions. If they ask where the code is: all attacks, figures and tables were run with the .m files in code/matlab inside MATLAB R2025b itself: run_cpa, run_dpa1, run_multibit_dpa, run_ge, export_curves and make_figures. Python is only used to lay out the report and slides and plays no part in the computations.
+
